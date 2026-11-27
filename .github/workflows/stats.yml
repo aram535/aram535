@@ -38,6 +38,12 @@ jobs:
       # with "UnexpectedToken" on a flaky GitHub API endpoint, fixed upstream in
       # b974865 (jstrieb/github-stats#153) but not yet released. Move back to a
       # release binary once one newer than 2.0.1 exists.
+      - name: Check out this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: profile
+          persist-credentials: false
+
       - name: Check out github-stats
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -54,6 +60,10 @@ jobs:
       - name: Build github-stats
         run: |
           cd github-stats-src
+          # Any /stats/contributors status other than 200/202/403/429 aborts the
+          # whole run upstream, and some repos answer 204. EXCLUDE_REPOS cannot
+          # help because it is applied after those calls (jstrieb/github-stats#161).
+          git apply --verbose ../profile/.github/patches/github-stats-no-content.patch
           zig build --release
           cp zig-out/bin/github-stats ../github-stats
 
