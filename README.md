@@ -1,14 +1,42 @@
-### Aram Mirzadeh
-### Consultant, Professional Geek, Systems Architect, DevOps, Lead Developer
-**Currently looking for a permanent position**
-- No relocation requests please
-- No unsolicated phone calls<br>
+### Hi, I'm Aram Mirzadeh
 
-## Some of my latest personal projects
-- IoT devices (esp8266, rasberry pi, etc. based devices) as sensors and for home automation
-- LoRa for communication
-- Incremental changes to [HomeAssistant](https://www.home-assistant.io/), working on a couple of plugins
-- Extending the labs' Grafana dashboard, it's a never ending project<br>
+**Principal Platform Engineer - Secrets Management & Automation**
 
-## GitHub Stats
-<img alt="aram535's Github Stats" src="https://github-readme-stats-git-master.aram535.vercel.app/api?username=aram535&show_icons=true&hide_border=true" /><br>
+I build and run enterprise HashiCorp Vault platforms, and I would rather be writing Go, Terraform and
+Grafana dashboards than working tickets. I have been doing infrastructure, DevOps and platform engineering
+for 24+ years, and I have been running Linux since 1995.
+
+- :briefcase: Resume: [www.mirzadeh.us](https://www.mirzadeh.us) &middot; [LinkedIn](https://www.linkedin.com/in/arammirzadeh)
+- :camera: Photography: [www.tranquilphotos.com](https://www.tranquilphotos.com)
+
+## What I work with
+
+- **Secrets & identity:** HashiCorp Vault Enterprise, Sentinel policy as code, PKI, OIDC/SAML, LDAP
+- **Infrastructure as code:** Terraform, Packer, Ansible, GitOps pipelines
+- **Cloud & runtime:** AWS, Linux (RHEL/Ubuntu), Docker, HashiCorp Nomad and Consul
+- **Observability:** Grafana, Prometheus, Loki, Mimir, Alloy
+- **Languages:** Go, Python, Bash, Java, JavaScript/TypeScript
+
+## The home lab
+
+Most of my personal engineering happens in a home lab that I run like production: a Nomad cluster with
+GitOps deploys, Vault-issued certificates, GitOps-managed DNS, Terraform for the network and the
+dashboards, a full Prometheus/Grafana/Loki stack with Wazuh, and Home Assistant with Zigbee, Matter and
+ESPHome devices.
+
+That work lives on a self-hosted GitLab, so most of it does not show up here. The contribution graph on
+this profile includes it through a private repository that mirrors the date and time of each of my
+GitLab commits (no code, just the timestamps).
+
+## Open source
+
+- [vault-plugin-secrets-jwt](https://github.com/aram535/vault-plugin-secrets-jwt) - Vault secrets engine
+  that owns HMAC key material and exposes `sign`/`verify`, so services never see the raw key
+- [hashicorp-vault-admin-policy](https://github.com/aram535/hashicorp-vault-admin-policy) - a policy to
+  give admins in place of the root policy
+- [bash-template](https://github.com/aram535/bash-template) - a starting template for bash scripts
+
+## GitHub stats
+
+<img alt="GitHub stats for aram535" src="https://github.com/aram535/aram535/blob/generated/overview.svg" />
+<img alt="Most used languages for aram535" src="https://github.com/aram535/aram535/blob/generated/languages.svg" />
