@@ -1,7 +1,7 @@
 # Regenerates the profile statistics cards shown in README.md.
 #
-# Replaces the old self-hosted github-readme-stats Vercel deployment. Runs the
-# pinned, checksum-verified jstrieb/github-stats release binary and publishes
+# Replaces the old self-hosted github-readme-stats Vercel deployment. Builds
+# jstrieb/github-stats from a pinned commit and publishes
 # overview.svg and languages.svg to the orphan `generated` branch, which the
 # README links to. Nothing here depends on an external host.
 #
@@ -30,20 +30,32 @@ defaults:
   run:
     shell: bash -euo pipefail {0}
 
-env:
-  GITHUB_STATS_VERSION: "2.0.1"
-  GITHUB_STATS_SHA256: "5e15e02803559cec5b5bdae4f202939846789c4cd3a34cfd24ee9ff13d6902c5"
-
 jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Download github-stats
+      # Built from a pinned commit rather than the 2.0.1 release: 2.0.1 crashes
+      # with "UnexpectedToken" on a flaky GitHub API endpoint, fixed upstream in
+      # b974865 (jstrieb/github-stats#153) but not yet released. Move back to a
+      # release binary once one newer than 2.0.1 exists.
+      - name: Check out github-stats
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: jstrieb/github-stats
+          ref: ef574fae2ce8311f3e1ebb43e07c0c0fae0a41b6
+          path: github-stats-src
+          persist-credentials: false
+
+      - name: Set up Zig
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29  # v2
+        with:
+          version: 0.16.0
+
+      - name: Build github-stats
         run: |
-          curl -fsSL -o github-stats \
-            "https://github.com/jstrieb/github-stats/releases/download/${GITHUB_STATS_VERSION}/github-stats_x86_64-linux"
-          echo "${GITHUB_STATS_SHA256}  github-stats" | sha256sum --check --strict
-          chmod +x github-stats
+          cd github-stats-src
+          zig build -Doptimize=ReleaseSafe
+          cp zig-out/bin/github-stats ../github-stats
 
       - name: Generate images
         env:
