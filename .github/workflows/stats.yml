@@ -54,7 +54,7 @@ jobs:
       - name: Build github-stats
         run: |
           cd github-stats-src
-          zig build -Doptimize=ReleaseSafe
+          zig build --release
           cp zig-out/bin/github-stats ../github-stats
 
       - name: Generate images
