@@ -36,6 +36,11 @@ GitLab commits (no code, just the timestamps).
   give admins in place of the root policy
 - [bash-template](https://github.com/aram535/bash-template) - a starting template for bash scripts
 
+Upstream contributions: [hashicorp/vault](https://github.com/hashicorp/vault),
+[CISOfy/lynis](https://github.com/CISOfy/lynis), [rancher/k3os](https://github.com/rancher/k3os),
+[timols/java-gitlab-api](https://github.com/timols/java-gitlab-api),
+[alex-phillips/plex-autocollections](https://github.com/alex-phillips/plex-autocollections)
+
 ## GitHub stats
 
 <img alt="GitHub stats for aram535" src="https://github.com/aram535/aram535/blob/generated/overview.svg" />
